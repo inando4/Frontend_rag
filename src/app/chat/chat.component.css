@@ -1,0 +1,192 @@
+@import "tailwindcss";
+.chat-container {
+  @apply h-screen flex flex-col bg-gray-50;
+  max-width: 100%;
+}
+
+.chat-header {
+  @apply bg-gradient-to-r from-red-700 to-red-800 text-white shadow-lg;
+  background: linear-gradient(135deg, #B91C1C 0%, #DC2626 100%);
+}
+
+.header-content {
+  @apply flex items-center justify-between p-4;
+}
+
+.logo-section {
+  @apply flex items-center gap-3;
+}
+
+.unsa-logo {
+  @apply w-12 h-12 rounded-full bg-white p-2 text-red-700 flex items-center justify-center;
+}
+
+.unsa-logo svg {
+  @apply w-8 h-8;
+}
+
+.title-section h1 {
+  @apply text-xl font-bold;
+  color: #FFFFFF;
+}
+
+.title-section p {
+  @apply text-sm opacity-90;
+  color: #FEF2F2;
+}
+
+.clear-button {
+  @apply p-2 rounded-full hover:bg-red-600 transition-colors;
+}
+
+.clear-button svg {
+  @apply w-5 h-5;
+}
+
+.messages-container {
+  @apply flex-1 overflow-y-auto;
+  scrollbar-width: thin;
+  scrollbar-color: #DC2626 #F3F4F6;
+}
+
+.messages-container::-webkit-scrollbar {
+  width: 6px;
+}
+
+.messages-container::-webkit-scrollbar-track {
+  background: #F3F4F6;
+}
+
+.messages-container::-webkit-scrollbar-thumb {
+  background: #DC2626;
+  border-radius: 3px;
+}
+
+.messages-wrapper {
+  @apply p-4 space-y-4;
+}
+
+.message-wrapper {
+  @apply flex;
+}
+
+.message-wrapper.user-message {
+  @apply justify-end;
+}
+
+.message-content {
+  @apply max-w-[80%] flex items-start gap-3;
+}
+
+.bot-avatar {
+  @apply w-8 h-8 rounded-full bg-red-600 flex items-center justify-center flex-shrink-0;
+}
+
+.bot-avatar svg {
+  @apply w-5 h-5 text-white;
+}
+
+.user-content {
+  @apply flex-row-reverse;
+}
+
+.user-content .message-text {
+  @apply bg-red-600 text-white rounded-l-2xl rounded-tr-2xl rounded-br-md;
+}
+
+.bot-content .message-text {
+  @apply bg-white text-gray-800 rounded-r-2xl rounded-tl-2xl rounded-bl-md shadow-sm border border-gray-200;
+}
+
+.message-text {
+  @apply px-4 py-3 text-sm leading-relaxed;
+}
+
+.message-time {
+  @apply text-xs text-gray-500 mt-1 px-1;
+}
+
+.typing-indicator {
+  @apply bg-white rounded-r-2xl rounded-tl-2xl rounded-bl-md shadow-sm border border-gray-200 px-4 py-3;
+}
+
+.typing-dots {
+  @apply flex space-x-1;
+}
+
+.typing-dots span {
+  @apply w-2 h-2 bg-gray-400 rounded-full animate-bounce;
+}
+
+.typing-dots span:nth-child(1) {
+  animation-delay: -0.3s;
+}
+
+.typing-dots span:nth-child(2) {
+  animation-delay: -0.15s;
+}
+
+.typing-dots span:nth-child(3) {
+  animation-delay: 0s;
+}
+
+.input-area {
+  @apply bg-white border-t border-gray-200 p-4;
+}
+
+.input-container {
+  @apply flex items-end gap-3 max-w-4xl mx-auto;
+}
+
+.message-input {
+  @apply flex-1 resize-none border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent;
+  min-height: 44px;
+  max-height: 120px;
+}
+
+.message-input:disabled {
+  @apply bg-gray-100 cursor-not-allowed;
+}
+
+.send-button {
+  @apply bg-red-600 hover:bg-red-700 disabled:bg-gray-300 disabled:cursor-not-allowed text-white p-3 rounded-lg transition-colors;
+}
+
+.send-button svg {
+  @apply w-5 h-5;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .message-content {
+    @apply max-w-[90%];
+  }
+  
+  .header-content {
+    @apply p-3;
+  }
+  
+  .title-section h1 {
+    @apply text-lg;
+  }
+  
+  .unsa-logo {
+    @apply w-10 h-10;
+  }
+}
+
+/* Animations */
+@keyframes bounce {
+  0%, 20%, 53%, 80%, 100% {
+    transform: translate3d(0,0,0);
+  }
+  40%, 43% {
+    transform: translate3d(0, -8px, 0);
+  }
+  70% {
+    transform: translate3d(0, -4px, 0);
+  }
+  90% {
+    transform: translate3d(0, -2px, 0);
+  }
+}
