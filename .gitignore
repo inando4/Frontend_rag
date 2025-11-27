@@ -1,0 +1,23 @@
+# Node modules and build output
+node_modules/
+dist/
+build/
+.angular/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+
+# Environment files
+.env
+.env.local
+
+# IDE
+.vscode/
+.idea/
+
+# System files
+.DS_Store
+
+# Angular cache
+.angular/cache/
